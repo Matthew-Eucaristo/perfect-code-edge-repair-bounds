@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+
+\newcommand{\PC}{\mathrm{PC}}
+\newcommand{\dist}{\triangle}
+
+\title{Exact Extremal Repair Costs, Unbounded Spread, and Non-Repairable Regular Graphs for Perfect Codes}
+\author{Matthew Eucaristo}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve two open problems and partially resolve a third posed by L.~M.~Paleta in \emph{Maximum Edge Repair Costs of Perfect Codes in Graphs} (arXiv:2611.41121, November 2026). First, we prove via a short component-flipping argument on an auxiliary multigraph that for every finite simple graph $\Gamma$ of order $n \ge 2$, every perfect code $C \in \PC(\Gamma)$, and every repairable edge $e \in E(\Gamma)$, the single-edge repair cost satisfies $r(\Gamma,C;e) \le \lceil (2n-1)/3 \rceil$. Combined with Paleta's lower bound, this determines the exact connected maximum $M(n) = \lceil (2n-1)/3 \rceil$ for all $n \ge 2$ (settling Problem~1) and yields structural rigidity for equality cases. Second, we construct an explicit family of connected fully edge-repairable graphs $\Gamma_t$ of order $5t+4$ ($t \ge 1$) satisfying $R_{\min}(\Gamma_t) = 2$, $R_{\max}(\Gamma_t) = 2t+2$, and hence linear spread $\sigma_R(\Gamma_t) = 2t \to \infty$ (settling the second part of Problem~2). Third, we show that while every connected $2$-regular graph admitting a perfect code is fully edge-repairable, for every $d \ge 3$ there exists a connected $d$-regular graph of order $2(d+1)$ admitting a perfect code that fails to be fully edge-repairable (contributing to Problem~4).
+\end{abstract}
+
+\section{Preliminaries}
+
+Let $\Gamma = (V,E)$ be a finite simple undirected graph of order $n = |V|$. For $v \in V$, $N_\Gamma(v)$ denotes its open neighborhood and $N_\Gamma[v] = N_\Gamma(v) \cup \{v\}$ its closed neighborhood. A subset $C \subseteq V$ is a \emph{perfect code} (or \emph{efficient dominating set}) of $\Gamma$ if $|N_\Gamma[v] \cap C| = 1$ for every $v \in V$; let $\PC(\Gamma)$ denote the set of all perfect codes of $\Gamma$.
+
+For $C \in \PC(\Gamma)$ and $e \in E(\Gamma)$, the \emph{single-edge repair cost} is
+\[
+r(\Gamma,C;e) = \min_{D \in \PC(\Gamma-e)} |C \dist D|,
+\]
+with $\min \varnothing = \infty$, where $C \dist D = (C \setminus D) \cup (D \setminus C)$. An edge $e$ is \emph{repairable} if $\PC(\Gamma-e) \neq \varnothing$. The \emph{maximum edge repair cost} of $C$ is $R(\Gamma,C) = \max_{e \in E(\Gamma)} r(\Gamma,C;e)$. A graph $\Gamma$ with $E(\Gamma) \neq \varnothing$ and $\PC(\Gamma) \neq \varnothing$ is \emph{fully edge-repairable} if $\PC(\Gamma-e) \neq \varnothing$ for every $e \in E(\Gamma)$, in which case we set
+\[
+R_{\min}(\Gamma) = \min_{C \in \PC(\Gamma)} R(\Gamma,C), \qquad
+R_{\max}(\Gamma) = \max_{C \in \PC(\Gamma)} R(\Gamma,C), \qquad
+\sigma_R(\Gamma) = R_{\max}(\Gamma) - R_{\min}(\Gamma).
+\]
+For $n \ge 2$, Paleta~\cite{Paleta2026} defines
+\[
+M(n) = \max\{R(\Gamma,C) : |V(\Gamma)| = n,\ \Gamma\text{ connected},\ C \in \PC(\Gamma),\ R(\Gamma,C) < \infty\},
+\]
+proves $\lceil (2n-1)/3 \rceil \le M(n) \le n-1$ for all $n \ge 2$, verifies $M(n) = \lceil (2n-1)/3 \rceil$ for $2 \le n \le 7$ by exhaustive census, and poses Problem~1 (determining $M(n)$ for $n \ge 8$), Problem~2 (in particular, whether $\sigma_R(\Gamma)$ is unbounded among connected fully edge-repairable graphs), Problem~3 (characterizing fully edge-repairable trees), and Problem~4 (regular graphs failing to be fully edge-repairable and extremal regular cases).
+
+\section{Universal Upper Bound and Exact Value of $M(n)$}
+
+\begin{theorem}\label{thm:universal-bound}
+Let $\Gamma$ be any finite simple graph of order $n \ge 2$, let $C \in \PC(\Gamma)$, and let $e \in E(\Gamma)$ be a repairable edge. Then
+\[
+r(\Gamma,C;e) \le \left\lceil \frac{2n-1}{3} \right\rceil.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $D \in \PC(\Gamma-e)$ be an optimal repair of $C$, so that $|C \dist D| = r(\Gamma,C;e)$. If $r(\Gamma,C;e) = 0$, the bound holds trivially since $n \ge 2$. Assume therefore that $r(\Gamma,C;e) \ge 1$. Then $C \notin \PC(\Gamma-e)$, which implies that $e$ has exactly one endpoint in $C$ and one endpoint outside $C$. Write $e = c^* u^*$ with $c^* \in C$ and $u^* \notin C$.
+
+Partition $V(\Gamma)$ into four pairwise disjoint sets:
+\[
+C_0 = C \setminus D, \qquad D_0 = D \setminus C, \qquad I = C \cap D, \qquad U = V(\Gamma) \setminus (C \cup D),
+\]
+and put $k = |C_0|$. We first determine the induced subgraph $(\Gamma-e)[C_0 \cup D_0]$.
+
+Since $C = C_0 \cup I$ is independent in $\Gamma$ and $D = D_0 \cup I$ is independent in $\Gamma-e$, no edge of $\Gamma-e$ joins $C_0$ to $C_0 \cup I$ or $D_0$ to $D_0 \cup I$. Every vertex $c \in C_0$ has a unique neighbor in $D = D_0 \cup I$ in $\Gamma-e$, which must lie in $D_0$; hence $e_{\Gamma-e}(C_0, D_0) = k$. On the other hand, every vertex $d \in D_0$ has a unique neighbor in $C = C_0 \cup I$ in $\Gamma$. If $d \neq u^*$, then $d$ is not incident with $e$, and $d$ is nonadjacent to $I$ in $\Gamma-e$ (hence in $\Gamma$), so its unique $C$-neighbor lies in $C_0$ and persists in $\Gamma-e$. This yields two cases according to whether $u^* \in D_0$ or $u^* \in U$:
+
+\begin{itemize}
+\item \emph{Case 1: $u^* \in D_0$.} In $\Gamma$, the unique $C$-neighbor of $u^*$ is $c^*$; deleting $e = c^* u^*$ leaves $u^*$ with no neighbor in $C_0$ in $\Gamma-e$. Meanwhile, every $d \in D_0 \setminus \{u^*\}$ has a unique neighbor in $C_0$ in $\Gamma-e$. Therefore $e_{\Gamma-e}(C_0, D_0) = |D_0| - 1$, giving $|D_0| = k + 1$, and $(\Gamma-e)[C_0 \cup (D_0 \setminus \{u^*\})]$ is a perfect matching $M = \{c_1 d_1, \dots, c_k d_k\}$ while $u^*$ is isolated in $(\Gamma-e)[C_0 \cup D_0]$.
+
+\item \emph{Case 2: $u^* \in U$.} Every $d \in D_0$ is nonincident with $e$ and thus has a unique neighbor in $C_0$ in $\Gamma-e$. Therefore $e_{\Gamma-e}(C_0, D_0) = |D_0|$, giving $|D_0| = k$, and $(\Gamma-e)[C_0 \cup D_0]$ is a perfect matching $M = \{c_1 d_1, \dots, c_k d_k\}$. Moreover, in $\Gamma-e$ the vertex $u^*$ has no neighbor in $C$ (its unique $C$-neighbor in $\Gamma$ was $c^*$) and has a unique neighbor $d(u^*) \in D$. Note that $d(u^*) \in D_0$, for if $d(u^*) \in I \subseteq C$ then $u^*$ would have two neighbors in $C$ in $\Gamma$ (namely $c^*$ and $d(u^*)$), impossible.
+\end{itemize}
+
+We now construct an undirected multigraph $H$ on the $k+1$ vertices $\{r_0, 1, 2, \dots, k\}$ as follows. For each $u \in U$:
+\begin{itemize}
+\item If $u \neq u^*$ (which covers all $u \in U$ in Case~1 and all $u \in U \setminus \{u^*\}$ in Case~2), then $u$ is not incident with $e$, so $u$ has a unique neighbor $c(u) \in C$ and a unique neighbor $d(u) \in D$ in $\Gamma-e$. Define
+\[
+\phi_C(u) = \begin{cases} i & \text{if } c(u) = c_i \in C_0,\\ r_0 & \text{if } c(u) \in I, \end{cases}
+\qquad
+\phi_D(u) = \begin{cases} j & \text{if } d(u) = d_j \in \{d_1,\dots,d_k\},\\ r_0 & \text{if } d(u) \in I \cup \{u^*\}, \end{cases}
+\]
+and add an edge in $H$ between $\phi_C(u)$ and $\phi_D(u)$ (self-loops allowed or omitted).
+\item In Case~2, for $u = u^*$, let $d(u^*) = d_{j^*} \in D_0$ and add an edge in $H$ between $r_0$ and $j^*$.
+\end{itemize}
+Thus $H$ has $k+1$ vertices and at most $|U|$ edges.
+
+\emph{Claim:} $H$ is connected.
+
+Suppose for contradiction that $H$ has a connected component $S \subseteq \{1, \dots, k\}$ with $S \neq \varnothing$ and $r_0 \notin S$. Define
+\[
+D' = (D \setminus \{d_i : i \in S\}) \cup \{c_i : i \in S\}.
+\]
+We verify that $D' \in \PC(\Gamma-e)$. First, $D'$ is independent in $\Gamma-e$: both $D \setminus \{d_i : i \in S\} \subseteq D$ and $\{c_i : i \in S\} \subseteq C$ are independent in $\Gamma-e$, no edge of $\Gamma-e$ joins $C_0$ to $I$ (or to $u^*$ in Case~1), and each $c_i$ ($i \in S$) has $d_i$ as its unique $D$-neighbor in $\Gamma-e$, so $c_i$ is nonadjacent in $\Gamma-e$ to every $d_j$ with $j \notin S$.
+
+Second, every vertex $v \in V(\Gamma) \setminus D'$ has exactly one neighbor in $D'$ in $\Gamma-e$:
+\begin{itemize}
+\item If $v = d_i$ with $i \in S$, then $c_i \in D'$ is its unique neighbor in $C$ (hence in $\{c_\ell : \ell \in S\}$), and $d_i$ has no neighbor in $D$ in $\Gamma-e$.
+\item If $v = c_j$ with $j \notin S$, then $d_j \in D'$ is its unique neighbor in $D$ in $\Gamma-e$, and $c_j$ has no neighbor in $C$.
+\item If $v = u^*$ in Case~2, then $j^* \notin S$ (since $r_0 j^* \in E(H)$ and $r_0 \notin S$), so $d_{j^*} \in D'$ remains its unique neighbor in $D$, while $u^*$ has no neighbor in $C$ in $\Gamma-e$.
+\item If $v \in U$ and $v \neq u^*$, then $\{\phi_C(v), \phi_D(v)\} \in E(H)$. Because $S$ is a connected component of $H$, either both $\phi_C(v), \phi_D(v) \in S$ (so $v$ loses its unique old neighbor $d_{\phi_D(v)}$ and gains its unique new neighbor $c_{\phi_C(v)}$) or neither lies in $S$ (so $v$ retains its unique old neighbor in $D \setminus \{d_i : i \in S\}$ and gains no neighbor in $\{c_i : i \in S\}$).
+\end{itemize}
+Hence $D' \in \PC(\Gamma-e)$. However, $C \dist D' = (C \dist D) \setminus \{c_i, d_i : i \in S\}$, so $|C \dist D'| = |C \dist D| - 2|S| < |C \dist D|$, contradicting the optimality of $D$. This proves the Claim.
+
+Since $H$ is connected on $k+1$ vertices, we obtain
+\[
+|U| \ge |E(H)| \ge (k+1) - 1 = k.
+\]
+Now compare $n = |C_0| + |D_0| + |I| + |U|$ with $r(\Gamma,C;e) = |C_0| + |D_0|$:
+\begin{itemize}
+\item In Case~1, $r(\Gamma,C;e) = 2k + 1$ and $n \ge (2k+1) + 0 + k = 3k + 1$, so $k \le (n-1)/3$ and
+\[
+r(\Gamma,C;e) = 2k + 1 \le \frac{2n+1}{3}.
+\]
+\item In Case~2, $r(\Gamma,C;e) = 2k$ and $n \ge 2k + 0 + k = 3k$, so $k \le n/3$ and
+\[
+r(\Gamma,C;e) = 2k \le \frac{2n}{3} \le \frac{2n+1}{3}.
+\]
+\end{itemize}
+Since $r(\Gamma,C;e)$ is an integer and $\lfloor (2n+1)/3 \rfloor = \lceil (2n-1)/3 \rceil$ for every integer $n$, we conclude that $r(\Gamma,C;e) \le \lceil (2n-1)/3 \rceil$.
+\end{proof}
+
+\begin{corollary}[Resolution of Problem~1 of~\cite{Paleta2026}]\label{cor:Mn}
+For every integer $n \ge 2$,
+\[
+M(n) = \left\lceil \frac{2n-1}{3} \right\rceil.
+\]
+\end{corollary}
+
+\begin{proof}
+Paleta~\cite[Proposition~5.2]{Paleta2026} establishes $M(n) \ge \lceil (2n-1)/3 \rceil$ for all $n \ge 2$ (using $C_{3q}$, a pendant $C_{3q}$, and $P_{3q+2}$). Theorem~\ref{thm:universal-bound} supplies the matching upper bound.
+\end{proof}
+
+\begin{corollary}[Structural rigidity of optimal repairs at equality]\label{cor:rigidity}
+Let $\Gamma$ be a graph of order $n \ge 2$, $C \in \PC(\Gamma)$, $e = c^* u^* \in E(\Gamma)$ ($c^* \in C, u^* \notin C$), and $D \in \PC(\Gamma-e)$ an optimal repair with $|C \dist D| = \lceil (2n-1)/3 \rceil$.
+\begin{enumerate}
+\item If $n = 3q$ ($q \ge 1$), then Case~2 holds with $C \cap D = \varnothing$, $|C| = |D| = |U| = q$, and the auxiliary multigraph $H$ is a tree on $q+1$ vertices.
+\item If $n = 3q + 1$ ($q \ge 1$), then Case~1 holds with $C \cap D = \varnothing$, $|C| = |U| = q$, $|D| = q+1$, and $H$ is a tree on $q+1$ vertices.
+\item If $n = 3q + 2$ ($q \ge 0$), then Case~1 holds with $|C \setminus D| = q$, $|D \setminus C| = q+1$, and either ($|C \cap D| = 1$, $|U| = q$, and $H$ is a tree) or ($C \cap D = \varnothing$, $|U| = q+1$, and $H$ has $q+1$ edges).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Immediate from the inequalities $n = |C_0| + |D_0| + |I| + |U|$, $|U| \ge |E(H)| \ge k$, and the parity of $r(\Gamma,C;e) = 2k + 1$ (Case~1) versus $2k$ (Case~2). For $n = 3q$, Case~1 would force $3k + 1 \le 3q \implies k \le q-1 \implies r \le 2q-1 < 2q$, so Case~2 must hold with $k = q$, forcing $|I| = 0$ and $|U| = |E(H)| = q$. For $n = 3q+1$, Case~2 gives $r \le 2q < 2q+1$, so Case~1 must hold with $k = q$, forcing $|I| = 0$ and $|U| = |E(H)| = q$. For $n = 3q+2$, Case~2 gives $r \le 2q < 2q+1$, so Case~1 must hold with $k = q$, forcing $|I| + |U| = q+1$ and $|U| \ge q$.
+\end{proof}
+
+\section{Unbounded Repair-Cost Spread}
+
+\begin{theorem}[Resolution of Problem~2, Part~2 of~\cite{Paleta2026}]\label{thm:spread}
+For every integer $t \ge 1$, there exists a connected fully edge-repairable graph $\Gamma_t$ of order $n = 5t + 4$ having $1 + 3^{t+1}$ perfect codes and satisfying
+\[
+R_{\min}(\Gamma_t) = 2, \qquad R_{\max}(\Gamma_t) = 2t + 2, \qquad \sigma_R(\Gamma_t) = 2t = \frac{2}{5}(n-4).
+\]
+In particular, $\sigma_R(\Gamma)$ is unbounded (and grows linearly in $|V(\Gamma)|$) among connected fully edge-repairable graphs.
+\end{theorem}
+
+\begin{proof}
+Construct $\Gamma_t$ as follows. Start with a clique $K_4$ on vertex set $K = \{x, b_1, b_2, b_3\}$. For each $i \in \{1, \dots, t\}$, introduce a vertex-disjoint $5$-vertex gadget $G_i$ consisting of a clique $K^{(i)} = \{y_{i,1}, y_{i,2}, y_{i,3}, u_i\} \cong K_4$ together with a vertex $z_i$ adjacent to $x$ and to $y_{i,1}, y_{i,2}, y_{i,3}$ (and nonadjacent to $u_i$). Clearly $\Gamma_t$ is connected of order $4 + 5t$.
+
+\emph{Step 1: Classification of $\PC(\Gamma_t)$.}
+Let $C \in \PC(\Gamma_t)$. Since $K$ is a clique and $b_1, b_2, b_3$ have no neighbors outside $K$, we have $|C \cap K| = 1$. Similarly, since $K^{(i)}$ is a clique and $u_i$ has no neighbor outside $K^{(i)}$, we have $|C \cap K^{(i)}| = 1$ for every $i$. No $z_i$ can belong to $C$: if $z_i \in C$, then $z_i$ would cover $x$, forbidding any vertex of $K$ from belonging to $C$ and leaving $b_1, b_2, b_3$ uncovered. Thus $C$ is determined by its unique vertex in $K$:
+\begin{itemize}
+\item \emph{Type I ($x \in C$):} Since $x$ covers every $z_i$, no $y_{i,r}$ can belong to $C$ (it would double-cover $z_i$), forcing $u_i \in C$ for all $i$. This gives the unique Type~I code $C_x = \{x, u_1, \dots, u_t\}$.
+\item \emph{Type II ($b \in C$ for some $b \in \{b_1, b_2, b_3\}$):} Now $x \notin C$ and $z_i \notin C$, so each $z_i$ must be covered by a vertex of $\{y_{i,1}, y_{i,2}, y_{i,3}\}$. Conversely, every choice $C(b; j_1, \dots, j_t) = \{b, y_{1,j_1}, \dots, y_{t,j_t}\}$ with $b \in \{b_1,b_2,b_3\}$ and $j_i \in \{1,2,3\}$ is a perfect code of $\Gamma_t$.
+\end{itemize}
+Hence $|\PC(\Gamma_t)| = 1 + 3^{t+1}$.
+
+\emph{Step 2: Every edge is avoided by a Type~II code, and $R(\Gamma_t, C) = 2$ for Type~II codes.}
+Let $C = C(b; j_1, \dots, j_t)$ be any Type~II code and let $e \in E(\Gamma_t)$.
+\begin{itemize}
+\item If $e$ is disjoint from $C$, then $C \in \PC(\Gamma_t - e)$, so $r(\Gamma_t, C; e) = 0$. (This includes all edges $x z_i$.)
+\item If $e$ lies inside $K$ and meets $b$, pick $b' \in \{b_1, b_2, b_3\} \setminus e$ (which exists because $|\{b_1,b_2,b_3\}| = 3$ and $e$ has at most two endpoints in this triple). Then $D = (C \setminus \{b\}) \cup \{b'\}$ is a Type~II code avoiding both endpoints of $e$, so $D \in \PC(\Gamma_t - e)$ and $|C \dist D| = 2$.
+\item If $e = z_i y_{i, j_i}$ or $e$ lies inside $K^{(i)}$ and meets $y_{i, j_i}$, pick $r' \in \{1,2,3\}$ with $y_{i,r'} \notin e$. Then $D = (C \setminus \{y_{i, j_i}\}) \cup \{y_{i, r'}\}$ is a Type~II code avoiding both endpoints of $e$, so $D \in \PC(\Gamma_t - e)$ and $|C \dist D| = 2$.
+\end{itemize}
+Thus $\Gamma_t$ is fully edge-repairable and $R(\Gamma_t, C) \le 2$. Moreover, at $e = b x$, $C \notin \PC(\Gamma_t - bx)$ and no repair can have cost~$1$ (removing $b$ leaves $b_1, b_2, b_3$ uncovered; adding a single vertex $w$ to $C$ leaves $x$ uncovered unless $w = x$, which double-covers $K \setminus \{b\}$). Hence $R(\Gamma_t, C) = 2$ for every Type~II code $C$.
+
+\emph{Step 3: $R(\Gamma_t, C_x) = 2t + 2$.}
+By Step~2, for every $e \in E(\Gamma_t)$ there exists a Type~II code $D \in \PC(\Gamma_t)$ avoiding both endpoints of $e$, hence $D \in \PC(\Gamma_t - e)$. Since $C_x \cap D = \varnothing$ and $|C_x| = |D| = t+1$, we have $r(\Gamma_t, C_x; e) \le |C_x \dist D| = 2t + 2$, so $R(\Gamma_t, C_x) \le 2t + 2$.
+
+For the lower bound, consider $e = x b_1$ and let $D \in \PC(\Gamma_t - x b_1)$. If $x \in D$, then $b_1$ is uncovered by $x$; since $N_{\Gamma_t - x b_1}(b_1) = \{b_2, b_3\} \subseteq N_{\Gamma_t - x b_1}(x)$, neither $b_2$ nor $b_3$ can lie in $D$, while $b_1 \in D$ would double-cover $b_2$ and $b_3$, a contradiction. Thus $x \notin D$. Because $b_1, b_2, b_3$ have no neighbors outside $K$ and $b_1$ is nonadjacent to $x$, the set $D \cap K$ must consist of $b_2$ or $b_3$, which covers all of $K$ (including $x$). Consequently, for every $i \in \{1, \dots, t\}$, we have $z_i \notin D$ (else $z_i$ double-covers $x$) and $z_i$ is not covered by $x$, forcing $D \cap \{y_{i,1}, y_{i,2}, y_{i,3}\} \neq \varnothing$ and hence $u_i \notin D$. Therefore $D \cap C_x = \varnothing$ and $|D| = t + 1$, giving $|C_x \dist D| = 2t + 2$. Thus $R(\Gamma_t, C_x) = 2t + 2$, completing the proof.
+\end{proof}
+
+\section{Degree Threshold for Non-Repairable Regular Graphs}
+
+\begin{theorem}[Contribution to Problem~4 of~\cite{Paleta2026}]\label{thm:regular}
+Every connected $2$-regular graph admitting a perfect code is fully edge-repairable. In contrast, for every integer $d \ge 3$, there exists a connected $d$-regular graph $R_d$ of order $2(d+1)$ that admits a perfect code yet fails to be fully edge-repairable ($R_{\max}(R_d) = \infty$).
+\end{theorem}
+
+\begin{proof}
+For $d = 2$, a connected $2$-regular graph is a cycle $C_n$; it admits a perfect code if and only if $3 \mid n$, and every cycle is vertex-transitive and therefore fully edge-repairable~\cite{Paleta2026}.
+
+For $d \ge 3$, construct $R_d$ on $2d + 2$ vertices consisting of two vertices $c_1, c_2$, a set $A = \{a_0, \dots, a_{d-1}\}$ joined to $c_1$, and a set $B = \{b_0, \dots, b_{d-1}\}$ joined to $c_2$, together with a $(d-1)$-regular graph $H_d$ on $A \cup B$. In every case below, $\{c_1, c_2\} \in \PC(R_d)$, and by~\cite[Theorem~4.3]{Paleta2026} an edge $e = uv$ is irreparable if and only if every perfect code of $R_d$ meets $\{u,v\}$. Moreover, any perfect code of $R_d$ has cardinality $(2d+2)/(d+1) = 2$, so a pair $\{v, w\}$ is a perfect code if and only if $N_{R_d}[v] \cap N_{R_d}[w] = \varnothing$.
+
+\begin{itemize}
+\item \emph{Case $d \ge 5$:} Let $H_d$ consist of the cycle $a_0 a_1 \cdots a_{d-1} a_0$ on $A$, the cycle $b_0 b_1 \cdots b_{d-1} b_0$ on $B$, and all cross-edges $a_i b_j$ with $(j - i) \bmod d \notin \{0, 1, 3\}$. Each vertex of $A \cup B$ has degree $2 + (d - 3) = d - 1$ in $H_d$, so $R_d$ is $d$-regular and connected (as $d - 3 \ge 2$). We claim $\{c_1, c_2\}$ is the \emph{unique} perfect code of $R_d$:
+\begin{itemize}
+\item Any two vertices of $A$ share $c_1$; any two of $B$ share $c_2$; $c_1$ meets $N[a_i]$ at $a_i$ and meets $N[b_j]$ because $b_j$ has $d-3 \ge 2$ neighbors in $A$; symmetrically $c_2$ meets $N[b_j]$ and $N[a_i]$.
+\item For any $a_i \in A$ and $b_k \in B$, we have $B \setminus N_{R_d}[a_i] = \{b_i, b_{i+1}, b_{i+3}\}$ (indices mod $d$), whereas $N_{R_d}[b_k] \cap B = \{b_{k-1}, b_k, b_{k+1}\}$ consists of three consecutive vertices on the $d$-cycle $B$. Since $d \ge 5$, $\{i, i+1, i+3\} \bmod d$ never forms three consecutive residues mod $d$, so $N_{R_d}[a_i] \cap N_{R_d}[b_k] \neq \varnothing$.
+\end{itemize}
+Hence $\PC(R_d) = \{\{c_1, c_2\}\}$, so every edge incident with $c_1$ or $c_2$ is irreparable.
+
+\item \emph{Case $d = 4$ ($n = 10$):} Let $H_4$ on $A = \{a_0, a_1, a_2, a_3\}$ and $B = \{b_0, b_1, b_2, b_3\}$ have the $12$ edges
+\[
+a_0 a_1,\ a_0 a_3,\ a_0 b_2,\ a_1 b_0,\ a_1 b_3,\ a_2 a_3,\ a_2 b_0,\ a_2 b_3,\ a_3 b_1,\ b_0 b_2,\ b_1 b_2,\ b_1 b_3.
+\]
+Direct inspection (verified in \texttt{verify.py}) shows that $R_4$ is connected, $4$-regular, and has unique perfect code $\{c_1, c_2\}$, so every edge incident with $c_1$ or $c_2$ is irreparable.
+
+\item \emph{Case $d = 3$ ($n = 8$):} Let $H_3$ on $A = \{a_0, a_1, a_2\}$ and $B = \{b_0, b_1, b_2\}$ have the $6$ edges
+\[
+a_0 a_1,\ b_1 b_2,\ a_0 b_2,\ a_1 b_0,\ a_2 b_0,\ a_2 b_1.
+\]
+Then $R_3$ is connected and $3$-regular with $\PC(R_3) = \{\{c_1, c_2\}, \{a_1, b_1\}\}$. Every perfect code meets the edge $c_1 a_1$ (and also $c_2 b_1$), so $R_3 - c_1 a_1$ admits no perfect code and $R_{\max}(R_3) = \infty$.
+\end{itemize}
+\end{proof}
+
+\section{Remaining Open Questions}
+
+The following parts of Problems~1--4 of~\cite{Paleta2026} remain open:
+\begin{enumerate}
+\item Complete isomorphism classification of all connected fully edge-repairable pairs $(\Gamma, C)$ attaining $M(n) = \lceil (2n-1)/3 \rceil$ for $n \ge 8$ (Corollary~\ref{cor:rigidity} characterizes the optimal repair structure $(C, D, e)$).
+\item Structural characterization of all connected graphs with $R_{\min}(\Gamma) = R_{\max}(\Gamma) < \infty$ (Problem~2, Part~1).
+\item Complete structural characterization of fully edge-repairable trees (Problem~3) and of all non-repairable and extremal regular graphs (Problem~4).
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{Paleta2026}
+L.~M.~Paleta, \emph{Maximum Edge Repair Costs of Perfect Codes in Graphs}, arXiv:2611.41121, November 2026.
+\end{thebibliography}
+
+\end{document}
